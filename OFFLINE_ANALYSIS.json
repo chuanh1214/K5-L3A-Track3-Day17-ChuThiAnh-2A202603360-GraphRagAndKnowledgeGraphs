@@ -1,0 +1,107 @@
+{
+  "mode": "offline; no API calls",
+  "retrieval_recall_bootstrap_heading_minus_fixed": {
+    "n_pairs": 23,
+    "mean_difference": 0.014492753623188408,
+    "ci95": [
+      0.0,
+      0.043478260869565216
+    ],
+    "seed": 17,
+    "repetitions": 1000
+  },
+  "wiki_break_even_sensitivity": {
+    "index_cost_usd": 0.3737,
+    "status": "Hypothetical query savings, not measured break-even",
+    "rows": [
+      {
+        "assumed_saving_usd_per_question": 0.0001,
+        "break_even_questions": 3737
+      },
+      {
+        "assumed_saving_usd_per_question": 0.0005,
+        "break_even_questions": 748
+      },
+      {
+        "assumed_saving_usd_per_question": 0.001,
+        "break_even_questions": 374
+      },
+      {
+        "assumed_saving_usd_per_question": 0.005,
+        "break_even_questions": 75
+      },
+      {
+        "assumed_saving_usd_per_question": 0.01,
+        "break_even_questions": 38
+      }
+    ]
+  },
+  "graph_break_even": {
+    "status": "Unavailable: full index and query costs missing"
+  },
+  "saved_valid_benchmark_rows": 0,
+  "accuracy_bootstrap": {
+    "agentic": {
+      "status": "Unavailable: fewer than two valid paired answers",
+      "n_pairs": 0
+    },
+    "wiki": {
+      "status": "Unavailable: fewer than two valid paired answers",
+      "n_pairs": 0
+    },
+    "graph": {
+      "status": "Unavailable: fewer than two valid paired answers",
+      "n_pairs": 0
+    },
+    "hybrid": {
+      "status": "Unavailable: fewer than two valid paired answers",
+      "n_pairs": 0
+    }
+  },
+  "judge_review": {
+    "status": "Not completed; no invented reviewer scores",
+    "agreement": null,
+    "cases": [
+      {
+        "id": "q01",
+        "system": "flat",
+        "status": "No valid saved answer/judge score",
+        "answer": null,
+        "judge_score": null,
+        "reviewer_score": null
+      },
+      {
+        "id": "q06",
+        "system": "flat",
+        "status": "No valid saved answer/judge score",
+        "answer": null,
+        "judge_score": null,
+        "reviewer_score": null
+      },
+      {
+        "id": "q11",
+        "system": "flat",
+        "status": "No valid saved answer/judge score",
+        "answer": null,
+        "judge_score": null,
+        "reviewer_score": null
+      },
+      {
+        "id": "q14",
+        "system": "flat",
+        "status": "No valid saved answer/judge score",
+        "answer": null,
+        "judge_score": null,
+        "reviewer_score": null
+      },
+      {
+        "id": "q24",
+        "system": "flat",
+        "status": "No valid saved answer/judge score",
+        "answer": null,
+        "judge_score": null,
+        "reviewer_score": null
+      }
+    ]
+  }
+}

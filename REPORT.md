@@ -46,6 +46,8 @@ Cả hai đạt page recall trung bình 100% trên năm câu đầu. Mở rộng
 
 Heading giữ cấu trúc mục; breadcrumb bổ sung tên trang/mục cho đoạn thiếu ngữ cảnh. Tokenizer tách camelCase và tên có dấu chấm, giúp câu hỏi tự nhiên khớp API như `setMapMode`. RRF cộng `1/(60 + rank)` để hợp nhất thứ hạng BM25 và embedding khi embedding bật; thí nghiệm trên không dùng embedding.
 
+Bootstrap theo cặp trên 23 câu có gold (1.000 lần lấy mẫu có hoàn lại, seed 17) cho chênh lệch recall heading − fixed là **+1,45 điểm phần trăm**, khoảng percentile 95% **[0; +4,35] điểm phần trăm**. Khoảng chứa 0 nên chưa đủ bằng chứng về ưu thế recall ổn định trên các câu hỏi tương tự. Chênh lệch trong mẫu chỉ đến từ q11. Đây là bootstrap **recall retrieval**, không phải bootstrap accuracy của sáu hệ thống. Kết quả và phương pháp tái lập lưu tại `OFFLINE_ANALYSIS.json` và `scripts/analyze_report_offline.py`.
+
 ## 3. Agentic loop
 
 Code search ban đầu, gọi judge tầng fast để xác định evidence đủ hay thiếu, rồi chọn `search`, `open_page`, `follow_links` hoặc `answer`. Judge chuẩn hóa JSON và có fallback khi parse lỗi. Vòng lặp dừng khi chọn trả lời, hết ngân sách bước hoặc không thêm evidence; đối số rỗng cũng làm dừng. Mặc định tối đa 4 bước, evidence giới hạn 14.000 ký tự, nội dung mở trang giới hạn 5.000 ký tự.
@@ -116,6 +118,20 @@ Page recall được tính bằng `|retrieved ∩ gold| / |gold|`; câu không c
 
 Điểm hòa vốn so với flat: `N = ceil(C_index / (c_flat − c_system))` khi `c_flat > c_system`, với chi phí mỗi câu lấy trên cùng tập câu và cách định giá. Wiki hiện có tử số 0,3737 USD nhưng thiếu chi phí truy vấn để tính N. Nếu chi phí mỗi câu không thấp hơn flat, không có hòa vốn về tiền theo mô hình này. Graph chưa có chi phí index đầy đủ.
 
+Có thể phân tích độ nhạy với chi phí wiki lịch sử 0,3737 USD như sau; mức tiết kiệm trong bảng là **giả định**, không phải số đo benchmark:
+
+| Tiết kiệm giả định so với flat (USD/câu) | Số câu để bù chi phí index wiki |
+|---|---:|
+| 0,0001 | 3.737 |
+| 0,0005 | 748 |
+| 0,001 | 374 |
+| 0,005 | 75 |
+| 0,01 | 38 |
+
+Bảng chỉ mô tả ngưỡng kinh tế nếu đạt được mức tiết kiệm tương ứng; không chứng minh wiki rẻ hơn flat hoặc có chất lượng tương đương. Chi phí index lịch sử chưa được đối chiếu hóa đơn/giá nhà cung cấp và chưa bảo đảm index sử dụng được, nên không phải dự báo chi phí triển khai. Chưa tính điểm hòa vốn graph vì thiếu tử số và chi phí truy vấn.
+
+Rà soát offline không tìm thấy bản ghi benchmark hợp lệ để kiểm tra judge. Năm trường hợp được chuẩn bị là q01 (single-hop), q06 (multi-hop), q11 (mâu thuẫn), q14 (cross-component), q24 (unanswerable), nhưng đều thiếu câu trả lời và điểm judge đã lưu. **Số câu có thể đối chiếu hiện tại: 0/5; tỉ lệ đồng ý: chưa xác định**, không phải 0%. Không dùng đáp án tham chiếu để tự tạo câu trả lời hệ thống rồi coi là kết quả thực nghiệm. Bootstrap accuracy cũng chưa tính được vì không có cặp điểm hợp lệ. Các trạng thái này được ghi riêng trong `OFFLINE_ANALYSIS.json`.
+
 Kiểm tra offline sau các sửa lỗi bằng `python -m pytest -q --basetemp=out/report_final_check`: **20 passed**. Lần chạy mặc định gặp lỗi quyền khi dọn thư mục temp; dùng temp trong workspace chạy thành công. Test không thay thế benchmark LLM.
 
 Các lượt thử API: DeepSeek nhiều lần trả rỗng khi chạm ngân sách output; Gemini tạo được dữ liệu cho 17 trang rồi báo HTTP 402; Liquid và ERNIE trả rỗng ở bước trích xuất dù smoke test ngắn có thể thành công; Gemma báo HTTP 429. Không đưa lượt lỗi hoặc kết quả stub vào bảng benchmark chính. Client đã được sửa để không cache nội dung rỗng, bỏ qua cache rỗng cũ và dừng ngay với lỗi xác thực/credit 401/402/403. Cần endpoint hoạt động ổn định để hoàn tất 150 lượt, trace agentic, bootstrap và kiểm tra judge.
@@ -126,4 +142,4 @@ Khi bổ sung benchmark, cần kiểm tra tay 5 câu và báo số lần đồng
 
 ## 8. Khuyến nghị
 
-Với tài liệu SDK thực tế, flat BM25 với heading là baseline hợp lý để bắt đầu: không cần biên dịch LLM trước truy vấn và đạt recall 93,48% trên 23 câu có gold, cao hơn fixed 1,45 điểm phần trăm trong phép đo này. Chưa có accuracy để kết luận hệ thống trả lời tốt hơn. Ablation q11 ủng hộ giữ hub cut-off vì mở rộng thêm làm tăng subgraph nhưng mất một nguồn gold trong context. Wiki và lớp LLM của graph cần hoàn tất, kiểm chứng semantic entailment và benchmark trước khi quyết định đầu tư chi phí index.
+Với tài liệu SDK thực tế, flat BM25 với heading là baseline hợp lý để bắt đầu: không cần biên dịch LLM trước truy vấn và đạt recall 93,48% trên 23 câu có gold, cao hơn fixed 1,45 điểm phần trăm trong phép đo này. Khoảng tin cậy chênh lệch recall chứa 0 và chưa có accuracy, nên chưa thể kết luận hệ thống trả lời tốt hơn. Ablation q11 ủng hộ giữ hub cut-off vì mở rộng thêm làm tăng subgraph nhưng mất một nguồn gold trong context. Phân tích độ nhạy cho thấy khả năng bù chi phí wiki phụ thuộc mạnh vào tiết kiệm mỗi câu; wiki và lớp LLM của graph vẫn cần hoàn tất và benchmark trước khi quyết định đầu tư.
