@@ -32,21 +32,96 @@ def fixed_chunks(page: dict, size: int = 1200, overlap: int = 200) -> list[dict]
     return out
 
 
-def heading_chunks(page: dict, max_chars: int = 2000) -> list[dict]:
-    """One chunk per section, text prefixed with its breadcrumb.
 
-    Rules:
-      * A heading line (`## Foo`) starts a new section. Lines inside ``` code fences are
-        never headings (code comments often start with '#').
-      * The breadcrumb is the page title followed by the *current* H2/H3/... path, e.g.
-        "Combos > Arrangements > Lens". The H1 is the page title, do not repeat it.
-      * Skip sections whose body (without the breadcrumb) is empty.
-      * If a section is longer than `max_chars`, split it on blank lines into pieces of at
-        most ~max_chars, each piece keeping the same breadcrumb.
-      * Chunk text = breadcrumb + "\\n\\n" + body. Use _chunk() to build the dict.
-    """
-    # Part 2 — TODO: walk the lines, track the heading path, flush a chunk per section
-    raise NotImplementedError("TODO(Part 2): walk the lines, track the heading path, flush a chunk per section")
+def heading_chunks(page: dict, max_chars: int = 2000) -> list[dict]:
+    chunks = []
+    title = page["title"]
+    lines = page["markdown"].splitlines()
+
+    heading_path = []
+    body = []
+    in_code = False
+
+    def flush():
+        content = "\n".join(body).strip()
+
+        # Skip empty sections
+        if not content:
+            return
+
+        breadcrumb = " > ".join(
+            [title] + [name for level, name in heading_path]
+        )
+
+        # Split long sections on blank lines
+        paragraphs = re.split(r"\n\s*\n", content)
+        current = ""
+
+        for paragraph in paragraphs:
+            candidate = (
+                current + "\n\n" + paragraph
+                if current else paragraph
+            )
+
+            if current and len(candidate) > max_chars:
+                chunks.append(
+                    _chunk(
+                        page,
+                        len(chunks),
+                        breadcrumb,
+                        breadcrumb + "\n\n" + current
+                    )
+                )
+                current = paragraph
+            else:
+                current = candidate
+
+        if current:
+            chunks.append(
+                _chunk(
+                    page,
+                    len(chunks),
+                    breadcrumb,
+                    breadcrumb + "\n\n" + current
+                )
+            )
+
+    for line in lines:
+        # Toggle code fence state
+        if line.strip().startswith("```"):
+            in_code = not in_code
+            body.append(line)
+            continue
+
+        # Only detect headings outside code fences
+        match = _HEADING.match(line) if not in_code else None
+
+        if match:
+            flush()
+            body.clear()
+
+            level = len(match.group(1))
+            name = match.group(2).strip()
+
+            # H1 is the page title
+            if level == 1:
+                heading_path.clear()
+                continue
+
+            # Remove headings at the same or deeper level
+            while heading_path and heading_path[-1][0] >= level:
+                heading_path.pop()
+
+            heading_path.append((level, name))
+
+        else:
+            body.append(line)
+
+    # Flush the final section
+    flush()
+
+    return chunks
+
 
 
 def _chunk(page: dict, i: int, breadcrumb: str, text: str) -> dict:

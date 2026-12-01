@@ -57,14 +57,34 @@ class BM25:
         self.idf = {t: math.log(1 + (n - f + 0.5) / (f + 0.5)) for t, f in df.items()}
 
     def scores(self, query: list[str]) -> list[float]:
-        """BM25 score of every document for the query tokens.
+        out = [0.0] * len(self.docs)
 
-        score(D, Q) = sum over q in Q of  idf(q) * tf(q,D) * (k1 + 1)
-                                         / (tf(q,D) + k1 * (1 - b + b * |D| / avgdl))
-        Tokens missing from the vocabulary contribute 0.
-        """
-        # Part 2 — TODO: implement the BM25 formula above
-        raise NotImplementedError("TODO(Part 2): implement the BM25 formula above")
+        k1 = self.k1
+        b = self.b
+
+        if self.avgdl == 0:
+            return out
+
+        for q in set(query):
+            idf = self.idf.get(q)
+
+            if idf is None:
+                continue
+
+            for i, tf in enumerate(self.tf):
+                f = tf.get(q, 0)
+
+                if f:
+                    out[i] += (
+                        idf * f * (k1 + 1)
+                        / (
+                            f + k1 * (
+                                1 - b + b * self.len[i] / self.avgdl
+                            )
+                        )
+                    )
+
+        return out
 
     def top(self, query: list[str], k: int) -> list[tuple[int, float]]:
         s = self.scores(query)
@@ -75,10 +95,16 @@ class BM25:
 def rrf(rankings: list[list[int]], k: int = 60) -> list[tuple[int, float]]:
     """Reciprocal Rank Fusion of several ranked id lists (best first).
 
-    Returns [(id, fused_score)] sorted by score, highest first. Rank starts at 1.
+    Returns [(id, fused_score)] sorted by score, highest first.
+    Rank starts at 1.
     """
-    # Part 2 — TODO: sum 1/(k+rank) over the lists
-    raise NotImplementedError("TODO(Part 2): sum 1/(k+rank) over the lists")
+    fused = {}
+
+    for ranking in rankings:
+        for rank, doc_id in enumerate(ranking, start=1):
+            fused[doc_id] = fused.get(doc_id, 0.0) + 1 / (k + rank)
+
+    return sorted(fused.items(), key=lambda x: -x[1])
 
 
 # ------------------------------------------------------------------ embeddings (optional)

@@ -85,9 +85,73 @@ NOTES_FILE = config.OUT / "page_notes.json"
 def page_notes(page: dict) -> dict:
     """Summary, topics (filtered to TOPICS, default ['examples'] for example pages else
     ['getting-started']) and facts (list of str) for one page. Use the fast tier.
-    Send the page as 'Title / slug / section / markdown (first ~6000 chars)' plus the topic list."""
-    # Part 4 — TODO: prompt the fast model with NOTES_SYSTEM, parse JSON, validate topics
-    raise NotImplementedError("TODO(Part 4): prompt the fast model with NOTES_SYSTEM, parse JSON, validate topics")
+    Send the page as 'Title / slug / section / markdown (first ~6000 chars)' plus the topic list.
+    """
+
+    prompt = f"""
+Title: {page["title"]}
+Slug: {page["slug"]}
+Section: {page["section"]}
+
+Available topics:
+{json.dumps(TOPICS, ensure_ascii=False, indent=2)}
+
+Markdown:
+{page["markdown"][:6000]}
+"""
+
+    try:
+        text = llm.chat(
+            system=NOTES_SYSTEM,
+            prompt=prompt,
+            tier="fast"
+        )
+
+        result = llm.parse_json(text, default={})
+
+    except Exception:
+        result = {}
+
+    if not isinstance(result, dict):
+        result = {}
+
+    summary = result.get("summary", "")
+    if not isinstance(summary, str):
+        summary = ""
+
+    raw_topics = result.get("topics", [])
+
+    if not isinstance(raw_topics, list):
+        raw_topics = []
+
+    topics = list(dict.fromkeys(
+        topic for topic in raw_topics
+        if isinstance(topic, str) and topic in TOPICS
+    ))[:3]
+
+    if not topics:
+        topics = (
+            ["examples"]
+            if page["section"] == "examples"
+            else ["getting-started"]
+        )
+
+    raw_facts = result.get("facts", [])
+
+    if not isinstance(raw_facts, list):
+        raw_facts = []
+
+    facts = [
+        fact.strip()
+        for fact in raw_facts
+        if isinstance(fact, str) and fact.strip()
+    ][:10]
+
+    return {
+        "summary": summary.strip(),
+        "topics": topics,
+        "facts": facts
+    }
 
 
 def enrich(pages: list[dict]) -> dict[str, dict]:
@@ -115,20 +179,99 @@ def find_near_duplicates(pages: list[dict], threshold: float = 0.5) -> dict[str,
     (so timeline-js-* wins over timeline-react-*). Compare only pages from different sections
     to keep it fast. Never map a canonical page to something else.
     """
-    # Part 4 — TODO: pairwise Jaccard on shingles across sections
-    raise NotImplementedError("TODO(Part 4): pairwise Jaccard on shingles across sections")
+    pages = sorted(pages, key=lambda p: p["slug"])
+
+    page_shingles = {
+        page["slug"]: shingles(page["markdown"], n=5)
+        for page in pages
+    }
+
+    duplicates = {}
+
+    for i, page_a in enumerate(pages):
+        slug_a = page_a["slug"]
+
+        if slug_a in duplicates:
+            continue
+
+        for page_b in pages[i + 1:]:
+            slug_b = page_b["slug"]
+
+            if slug_b in duplicates:
+                continue
+
+            if page_a["section"] == page_b["section"]:
+                continue
+
+            a = page_shingles[slug_a]
+            b = page_shingles[slug_b]
+
+            union = a | b
+
+            if not union:
+                continue
+
+            similarity = len(a & b) / len(union)
+
+            if similarity >= threshold:
+                duplicates[slug_b] = slug_a
+
+    return duplicates
 
 
 # ------------------------------------------------------------------ 3. compile
-def compile_topic(topic: str, member_facts: list[tuple[str, str]], related_facts: list[tuple[str, str]],
-                  duplicates: list[tuple[str, str]]) -> str:
+def compile_topic(
+    topic: str,
+    member_facts: list[tuple[str, str]],
+    related_facts: list[tuple[str, str]],
+    duplicates: list[tuple[str, str]]
+) -> str:
     """Return the markdown article for one topic (strong tier, COMPILE_SYSTEM).
 
     member_facts / related_facts: [(slug, fact)]. Related facts come from pages NOT tagged with this
     topic; they are what lets the compiler notice cross-page conflicts. duplicates: [(dup, canonical)].
     """
-    # Part 4 — TODO: format the facts by source, call the strong model
-    raise NotImplementedError("TODO(Part 4): format the facts by source, call the strong model")
+    members = "\n".join(
+        f"[{slug}] {fact}"
+        for slug, fact in member_facts
+    )
+
+    related = "\n".join(
+        f"[{slug}] {fact}"
+        for slug, fact in related_facts
+    )
+
+    duplicate_text = "\n".join(
+        f"{dup} -> {canonical}"
+        for dup, canonical in duplicates
+    )
+
+    prompt = f"""
+Topic: {topic}
+Description: {TOPICS[topic]}
+
+Member facts:
+{members or "(none)"}
+
+Related facts:
+{related or "(none)"}
+
+Near duplicates:
+{duplicate_text or "(none)"}
+
+Write a markdown article using only the provided facts.
+Compare claims from different source pages.
+Preserve source citations in square brackets.
+Mark contradictory claims with CONFLICT: and cite both sources.
+Treat near-duplicate pages as duplicate sources, not independent evidence.
+"""
+
+    return llm.chat(
+        prompt=prompt,
+        system=COMPILE_SYSTEM,
+        tier="strong",
+        max_tokens=4096
+    )
 
 
 def build(limit: int | None = None) -> dict:

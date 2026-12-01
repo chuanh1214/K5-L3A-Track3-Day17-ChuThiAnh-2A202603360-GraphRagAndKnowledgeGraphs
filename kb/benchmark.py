@@ -43,8 +43,14 @@ def load_questions() -> list[dict]:
 def page_recall(pages: list[str], gold: list[str]) -> float | None:
     """Fraction of gold pages that appear in `pages`. None when there are no gold pages
     (unanswerable questions), so they do not distort the average."""
-    # Part 7 — TODO: recall over gold pages, None for empty gold
-    raise NotImplementedError("TODO(Part 7): recall over gold pages, None for empty gold")
+
+    retrieved_pages = set(pages)
+    gold_pages = set(gold)
+
+    if not gold_pages:
+        return None
+
+    return len(retrieved_pages & gold_pages) / len(gold_pages)
 
 
 JUDGE_SYSTEM = """You grade answers about a software SDK against a reference answer.
@@ -64,8 +70,60 @@ def judge(q: dict, answer: str) -> dict:
     """LLM-as-judge on the strong tier. Returns {"score": float in {0, 0.5, 1}, "reason": str}.
     Shortcut without an LLM call: for an unanswerable question, an answer containing ABSTAIN
     scores 1. Clamp anything unexpected to the nearest allowed value."""
-    # Part 7 — TODO: abstention shortcut, prompt, parse, clamp
-    raise NotImplementedError("TODO(Part 7): abstention shortcut, prompt, parse, clamp")
+
+    if q.get("type") == "unanswerable" and ABSTAIN.lower() in answer.lower():
+        return {
+            "score": 1.0,
+            "reason": "Correctly abstained on an unanswerable question."
+        }
+
+    prompt = f"""
+                Question:
+                {q["question"]}
+
+                Reference answer:
+                {q["expected"]}
+
+                Answer to evaluate:
+                {answer}
+                """
+
+    try:
+        text = llm.chat(
+            prompt=prompt,
+            system=JUDGE_SYSTEM,
+            tier="strong"
+        )
+
+        result = llm.parse_json(text, default={})
+
+    except llm.FatalLLMError:
+        raise
+    except Exception:
+        result = {}
+
+    if not isinstance(result, dict):
+        result = {}
+
+    try:
+        score = float(result.get("score", 0))
+    except (ValueError, TypeError, OverflowError):
+        score = 0.0
+
+    score = min(
+        (0.0, 0.5, 1.0),
+        key=lambda value: abs(value - score)
+    )
+
+    reason = result.get("reason")
+
+    if not isinstance(reason, str) or not reason.strip():
+        reason = "No valid reason provided by the judge."
+
+    return {
+        "score": score,
+        "reason": reason
+    }
 
 
 # --------------------------------------------------------------------------- run
@@ -76,6 +134,8 @@ def run_one(system: str, fn, q: dict) -> dict:
     try:
         out = fn(q["question"])
         error = None
+    except llm.FatalLLMError:
+        raise
     except Exception as e:                                   # a broken system must not kill the run
         out, error = {"answer": "", "pages": []}, f"{type(e).__name__}: {e}"
     latency = time.perf_counter() - t0

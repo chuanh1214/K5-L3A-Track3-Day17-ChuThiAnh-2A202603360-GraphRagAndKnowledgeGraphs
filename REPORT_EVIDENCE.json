@@ -1,0 +1,1399 @@
+{
+  "status": "Incomplete LLM evaluation: insufficient API credits; no additional API calls on final review",
+  "near_duplicate_pairs_cross_section_jaccard_5_words_0_5": [
+    [
+      "graph-nexus-timeline-js-accessibility",
+      "graph-nexus-timeline-react-accessibility"
+    ],
+    [
+      "graph-nexus-timeline-js-api",
+      "graph-nexus-timeline-react-api"
+    ],
+    [
+      "graph-nexus-timeline-js-architecture",
+      "graph-nexus-timeline-react-architecture"
+    ],
+    [
+      "graph-nexus-timeline-js-docs",
+      "graph-nexus-timeline-react-docs"
+    ],
+    [
+      "graph-nexus-timeline-js-entities",
+      "graph-nexus-timeline-react-entities"
+    ],
+    [
+      "graph-nexus-timeline-js-events",
+      "graph-nexus-timeline-react-events"
+    ],
+    [
+      "graph-nexus-timeline-js-font-icons",
+      "graph-nexus-timeline-react-font-icons"
+    ],
+    [
+      "graph-nexus-timeline-js-graph-nexus-integration",
+      "graph-nexus-timeline-react-graph-nexus-integration"
+    ],
+    [
+      "graph-nexus-timeline-js-handling-events",
+      "graph-nexus-timeline-react-handling-events"
+    ],
+    [
+      "graph-nexus-timeline-js-handling-time",
+      "graph-nexus-timeline-react-handling-time"
+    ],
+    [
+      "graph-nexus-timeline-js-heatmap",
+      "graph-nexus-timeline-react-heatmap"
+    ],
+    [
+      "graph-nexus-timeline-js-markers",
+      "graph-nexus-timeline-react-markers"
+    ],
+    [
+      "graph-nexus-timeline-js-scales",
+      "graph-nexus-timeline-react-scales"
+    ],
+    [
+      "graph-nexus-timeline-js-time-series-charts",
+      "graph-nexus-timeline-react-time-series-charts"
+    ],
+    [
+      "graph-nexus-timeline-js-time-zones",
+      "graph-nexus-timeline-react-time-zones"
+    ],
+    [
+      "graph-nexus-timeline-js-timeline-basics",
+      "graph-nexus-timeline-react-timeline-basics"
+    ]
+  ],
+  "chunking": {
+    "fixed": [
+      {
+        "id": "q01",
+        "recall": 1.0
+      },
+      {
+        "id": "q02",
+        "recall": 1.0
+      },
+      {
+        "id": "q03",
+        "recall": 1.0
+      },
+      {
+        "id": "q04",
+        "recall": 1.0
+      },
+      {
+        "id": "q05",
+        "recall": 1.0
+      },
+      {
+        "id": "q06",
+        "recall": 1.0
+      },
+      {
+        "id": "q07",
+        "recall": 1.0
+      },
+      {
+        "id": "q08",
+        "recall": 1.0
+      },
+      {
+        "id": "q09",
+        "recall": 0.5
+      },
+      {
+        "id": "q10",
+        "recall": 0.5
+      },
+      {
+        "id": "q11",
+        "recall": 0.6666666666666666
+      },
+      {
+        "id": "q12",
+        "recall": 1.0
+      },
+      {
+        "id": "q13",
+        "recall": 1.0
+      },
+      {
+        "id": "q14",
+        "recall": 1.0
+      },
+      {
+        "id": "q15",
+        "recall": 1.0
+      },
+      {
+        "id": "q16",
+        "recall": 1.0
+      },
+      {
+        "id": "q17",
+        "recall": 1.0
+      },
+      {
+        "id": "q18",
+        "recall": 0.5
+      },
+      {
+        "id": "q19",
+        "recall": 1.0
+      },
+      {
+        "id": "q20",
+        "recall": 1.0
+      },
+      {
+        "id": "q21",
+        "recall": 1.0
+      },
+      {
+        "id": "q22",
+        "recall": 1.0
+      },
+      {
+        "id": "q23",
+        "recall": 1.0
+      },
+      {
+        "id": "q24",
+        "recall": null
+      },
+      {
+        "id": "q25",
+        "recall": null
+      }
+    ],
+    "heading": [
+      {
+        "id": "q01",
+        "recall": 1.0
+      },
+      {
+        "id": "q02",
+        "recall": 1.0
+      },
+      {
+        "id": "q03",
+        "recall": 1.0
+      },
+      {
+        "id": "q04",
+        "recall": 1.0
+      },
+      {
+        "id": "q05",
+        "recall": 1.0
+      },
+      {
+        "id": "q06",
+        "recall": 1.0
+      },
+      {
+        "id": "q07",
+        "recall": 1.0
+      },
+      {
+        "id": "q08",
+        "recall": 1.0
+      },
+      {
+        "id": "q09",
+        "recall": 0.5
+      },
+      {
+        "id": "q10",
+        "recall": 0.5
+      },
+      {
+        "id": "q11",
+        "recall": 1.0
+      },
+      {
+        "id": "q12",
+        "recall": 1.0
+      },
+      {
+        "id": "q13",
+        "recall": 1.0
+      },
+      {
+        "id": "q14",
+        "recall": 1.0
+      },
+      {
+        "id": "q15",
+        "recall": 1.0
+      },
+      {
+        "id": "q16",
+        "recall": 1.0
+      },
+      {
+        "id": "q17",
+        "recall": 1.0
+      },
+      {
+        "id": "q18",
+        "recall": 0.5
+      },
+      {
+        "id": "q19",
+        "recall": 1.0
+      },
+      {
+        "id": "q20",
+        "recall": 1.0
+      },
+      {
+        "id": "q21",
+        "recall": 1.0
+      },
+      {
+        "id": "q22",
+        "recall": 1.0
+      },
+      {
+        "id": "q23",
+        "recall": 1.0
+      },
+      {
+        "id": "q24",
+        "recall": null
+      },
+      {
+        "id": "q25",
+        "recall": null
+      }
+    ]
+  },
+  "q11_deterministic_graph_ablation": {
+    "cutoff40": {
+      "nodes": 22,
+      "edges": 35,
+      "pages": [
+        "graph-nexus-features-pdf-export",
+        "graph-nexus-api",
+        "graph-nexus-installing-using-graph-nexus-with-plain-javascript",
+        "graph-nexus-installing-using-graph-nexus-with-rollup",
+        "graph-nexus-installing-using-graph-nexus-with-webpack",
+        "graph-nexus",
+        "graph-nexus-integrations-third-party-libraries",
+        "graph-nexus-features-chart-export",
+        "graph-nexus-installing-installing-graph-nexus",
+        "graph-nexus-integrations-webgl",
+        "site",
+        "graph-nexus-basics-architecture",
+        "graph-nexus-about-security",
+        "graph-nexus-about-performance",
+        "graph-nexus-best-practices-image-formats"
+      ]
+    },
+    "no_cutoff": {
+      "nodes": 122,
+      "edges": 181,
+      "pages": [
+        "graph-nexus-features-pdf-export",
+        "graph-nexus-api",
+        "graph-nexus-installing-using-graph-nexus-with-plain-javascript",
+        "graph-nexus-installing-using-graph-nexus-with-rollup",
+        "graph-nexus-installing-using-graph-nexus-with-webpack",
+        "graph-nexus",
+        "graph-nexus-integrations-third-party-libraries",
+        "graph-nexus-features-chart-export",
+        "graph-nexus-basics-map-mode",
+        "site"
+      ]
+    }
+  },
+  "q11_cutoff40_reached_pages": [
+    "graph-nexus",
+    "graph-nexus-about-performance",
+    "graph-nexus-about-security",
+    "graph-nexus-api",
+    "graph-nexus-api-signatures",
+    "graph-nexus-basics-architecture",
+    "graph-nexus-basics-map-mode",
+    "graph-nexus-best-practices-cross-origin-images-cors",
+    "graph-nexus-best-practices-image-formats",
+    "graph-nexus-best-practices-obfuscation-requirements",
+    "graph-nexus-features-chart-export",
+    "graph-nexus-features-pdf-export",
+    "graph-nexus-installing-installing-graph-nexus",
+    "graph-nexus-installing-using-graph-nexus-with-plain-javascript",
+    "graph-nexus-installing-using-graph-nexus-with-rollup",
+    "graph-nexus-installing-using-graph-nexus-with-webpack",
+    "graph-nexus-integrations-third-party-libraries",
+    "graph-nexus-integrations-webgl",
+    "site"
+  ],
+  "partial_gemini_extraction": {
+    "pages": 17,
+    "stats": [
+      {
+        "slug": "examples-advancednodestyles",
+        "total_candidates": 11,
+        "rejected_ontology": 0,
+        "rejected_evidence": 0,
+        "kept": 11,
+        "discarded_limit": 0,
+        "invalid_response": false
+      },
+      {
+        "slug": "examples-aggregatedlinks",
+        "total_candidates": 12,
+        "rejected_ontology": 3,
+        "rejected_evidence": 1,
+        "kept": 8,
+        "discarded_limit": 0,
+        "invalid_response": false
+      },
+      {
+        "slug": "examples-centrality",
+        "total_candidates": 12,
+        "rejected_ontology": 1,
+        "rejected_evidence": 2,
+        "kept": 9,
+        "discarded_limit": 0,
+        "invalid_response": false
+      },
+      {
+        "slug": "examples-chronograph",
+        "total_candidates": 0,
+        "rejected_ontology": 0,
+        "rejected_evidence": 0,
+        "kept": 0,
+        "discarded_limit": 0,
+        "invalid_response": false
+      },
+      {
+        "slug": "examples-incidenttimeline",
+        "total_candidates": 0,
+        "rejected_ontology": 0,
+        "rejected_evidence": 0,
+        "kept": 0,
+        "discarded_limit": 0,
+        "invalid_response": false
+      },
+      {
+        "slug": "examples-paymentsinvestigation",
+        "total_candidates": 0,
+        "rejected_ontology": 0,
+        "rejected_evidence": 0,
+        "kept": 0,
+        "discarded_limit": 0,
+        "invalid_response": false
+      },
+      {
+        "slug": "examples-projecttimeline",
+        "total_candidates": 0,
+        "rejected_ontology": 0,
+        "rejected_evidence": 0,
+        "kept": 0,
+        "discarded_limit": 0,
+        "invalid_response": false
+      },
+      {
+        "slug": "examples-servicemap",
+        "total_candidates": 1,
+        "rejected_ontology": 0,
+        "rejected_evidence": 0,
+        "kept": 1,
+        "discarded_limit": 0,
+        "invalid_response": false
+      },
+      {
+        "slug": "examples-shipmentlanes",
+        "total_candidates": 3,
+        "rejected_ontology": 0,
+        "rejected_evidence": 0,
+        "kept": 3,
+        "discarded_limit": 0,
+        "invalid_response": false
+      },
+      {
+        "slug": "examples-suppliernetwork",
+        "total_candidates": 11,
+        "rejected_ontology": 0,
+        "rejected_evidence": 0,
+        "kept": 11,
+        "discarded_limit": 0,
+        "invalid_response": false
+      },
+      {
+        "slug": "examples-teammessages",
+        "total_candidates": 2,
+        "rejected_ontology": 0,
+        "rejected_evidence": 0,
+        "kept": 2,
+        "discarded_limit": 0,
+        "invalid_response": false
+      },
+      {
+        "slug": "examples-view3d",
+        "total_candidates": 10,
+        "rejected_ontology": 0,
+        "rejected_evidence": 2,
+        "kept": 8,
+        "discarded_limit": 0,
+        "invalid_response": false
+      },
+      {
+        "slug": "examples",
+        "total_candidates": 12,
+        "rejected_ontology": 0,
+        "rejected_evidence": 0,
+        "kept": 12,
+        "discarded_limit": 0,
+        "invalid_response": false
+      },
+      {
+        "slug": "graph-nexus-about-accessibility",
+        "total_candidates": 0,
+        "rejected_ontology": 0,
+        "rejected_evidence": 0,
+        "kept": 0,
+        "discarded_limit": 0,
+        "invalid_response": false
+      },
+      {
+        "slug": "graph-nexus-about-alpha-beta-features",
+        "total_candidates": 12,
+        "rejected_ontology": 0,
+        "rejected_evidence": 0,
+        "kept": 12,
+        "discarded_limit": 0,
+        "invalid_response": false
+      },
+      {
+        "slug": "graph-nexus-about-deprecation-process",
+        "total_candidates": 10,
+        "rejected_ontology": 0,
+        "rejected_evidence": 0,
+        "kept": 10,
+        "discarded_limit": 0,
+        "invalid_response": false
+      },
+      {
+        "slug": "graph-nexus-about-performance",
+        "total_candidates": 12,
+        "rejected_ontology": 0,
+        "rejected_evidence": 0,
+        "kept": 12,
+        "discarded_limit": 0,
+        "invalid_response": false
+      }
+    ],
+    "triples": [
+      {
+        "head": "chart.foreground",
+        "head_type": "Feature",
+        "relation": "PART_OF",
+        "tail": "Advanced node styles",
+        "tail_type": "Feature",
+        "evidence": "Key functions: chart.foreground, chart.getItem, chart.on, chart.setProperties.",
+        "source": "examples-advancednodestyles"
+      },
+      {
+        "head": "chart.getItem",
+        "head_type": "Feature",
+        "relation": "PART_OF",
+        "tail": "Advanced node styles",
+        "tail_type": "Feature",
+        "evidence": "Key functions: chart.foreground, chart.getItem, chart.on, chart.setProperties.",
+        "source": "examples-advancednodestyles"
+      },
+      {
+        "head": "chart.on",
+        "head_type": "Feature",
+        "relation": "PART_OF",
+        "tail": "Advanced node styles",
+        "tail_type": "Feature",
+        "evidence": "Key functions: chart.foreground, chart.getItem, chart.on, chart.setProperties.",
+        "source": "examples-advancednodestyles"
+      },
+      {
+        "head": "chart.setProperties",
+        "head_type": "Feature",
+        "relation": "PART_OF",
+        "tail": "Advanced node styles",
+        "tail_type": "Feature",
+        "evidence": "Key functions: chart.foreground, chart.getItem, chart.on, chart.setProperties.",
+        "source": "examples-advancednodestyles"
+      },
+      {
+        "head": "borderRadius",
+        "head_type": "Option",
+        "relation": "PART_OF",
+        "tail": "Custom shaped nodes",
+        "tail_type": "Feature",
+        "evidence": "set the width (w) and height (h) for rectangles, and round one or more corners with borderRadius.",
+        "source": "examples-advancednodestyles"
+      },
+      {
+        "head": "w",
+        "head_type": "Option",
+        "relation": "PART_OF",
+        "tail": "Custom shaped nodes",
+        "tail_type": "Feature",
+        "evidence": "set the width (w) and height (h) for rectangles, and round one or more corners with borderRadius.",
+        "source": "examples-advancednodestyles"
+      },
+      {
+        "head": "h",
+        "head_type": "Option",
+        "relation": "PART_OF",
+        "tail": "Custom shaped nodes",
+        "tail_type": "Feature",
+        "evidence": "set the width (w) and height (h) for rectangles, and round one or more corners with borderRadius.",
+        "source": "examples-advancednodestyles"
+      },
+      {
+        "head": "t array",
+        "head_type": "Feature",
+        "relation": "PART_OF",
+        "tail": "Custom shaped nodes",
+        "tail_type": "Feature",
+        "evidence": "For other shapes, overlap font icons added as labels in the t array.",
+        "source": "examples-advancednodestyles"
+      },
+      {
+        "head": "t array",
+        "head_type": "Feature",
+        "relation": "PART_OF",
+        "tail": "Multiple styled labels",
+        "tail_type": "Feature",
+        "evidence": "the t array adds several text and font icon labels, each with its own style and position.",
+        "source": "examples-advancednodestyles"
+      },
+      {
+        "head": "subItem",
+        "head_type": "Value",
+        "relation": "PART_OF",
+        "tail": "Label interactions",
+        "tail_type": "Feature",
+        "evidence": "Pointer events report the label under the pointer in subItem, and labels with changing styles make progress or stacked bars.",
+        "source": "examples-advancednodestyles"
+      },
+      {
+        "head": "glyphs",
+        "head_type": "Feature",
+        "relation": "PART_OF",
+        "tail": "Images",
+        "tail_type": "Feature",
+        "evidence": "to put images on nodes with styled labels, add them as glyphs.",
+        "source": "examples-advancednodestyles"
+      },
+      {
+        "head": "aggregateLinks",
+        "head_type": "Option",
+        "relation": "DEFAULT_IS",
+        "tail": "None",
+        "tail_type": "Value",
+        "evidence": "Set aggregateBy to merge only links that share a custom d property, here the transport, and aggregateByDirection to split them by direction.",
+        "source": "examples-aggregatedlinks"
+      },
+      {
+        "head": "aggregateLinks",
+        "head_type": "Option",
+        "relation": "CONFIGURED_BY",
+        "tail": "aggregateBy",
+        "tail_type": "Option",
+        "evidence": "Set aggregateBy to merge only links that share a custom d property, here the transport, and aggregateByDirection to split them by direction.",
+        "source": "examples-aggregatedlinks"
+      },
+      {
+        "head": "aggregateLinks",
+        "head_type": "Option",
+        "relation": "CONFIGURED_BY",
+        "tail": "aggregateByDirection",
+        "tail_type": "Option",
+        "evidence": "Set aggregateBy to merge only links that share a custom d property, here the transport, and aggregateByDirection to split them by direction.",
+        "source": "examples-aggregatedlinks"
+      },
+      {
+        "head": "Link aggregation",
+        "head_type": "Feature",
+        "relation": "PART_OF",
+        "tail": "Aggregating links by icon",
+        "tail_type": "Feature",
+        "evidence": "Link aggregation",
+        "source": "examples-aggregatedlinks"
+      },
+      {
+        "head": "Link aggregation",
+        "head_type": "Feature",
+        "relation": "PART_OF",
+        "tail": "Aggregate links",
+        "tail_type": "Feature",
+        "evidence": "About aggregate links",
+        "source": "examples-aggregatedlinks"
+      },
+      {
+        "head": "Aggregate links",
+        "head_type": "Feature",
+        "relation": "PART_OF",
+        "tail": "Aggregating links by icon",
+        "tail_type": "Feature",
+        "evidence": "Aggregate links",
+        "source": "examples-aggregatedlinks"
+      },
+      {
+        "head": "All links",
+        "head_type": "Value",
+        "relation": "PART_OF",
+        "tail": "Link aggregation",
+        "tail_type": "Feature",
+        "evidence": "All links",
+        "source": "examples-aggregatedlinks"
+      },
+      {
+        "head": "By transport",
+        "head_type": "Value",
+        "relation": "PART_OF",
+        "tail": "Link aggregation",
+        "tail_type": "Feature",
+        "evidence": "By transport",
+        "source": "examples-aggregatedlinks"
+      },
+      {
+        "head": "Degree",
+        "head_type": "Feature",
+        "relation": "PART_OF",
+        "tail": "Centrality algorithms",
+        "tail_type": "Feature",
+        "evidence": "Centrality algorithms score each account by its place in the network. The chart sizes and colours accounts by that score. Degree counts the accounts each account sends money to or receives money from.",
+        "source": "examples-centrality"
+      },
+      {
+        "head": "Closeness",
+        "head_type": "Feature",
+        "relation": "PART_OF",
+        "tail": "Centrality algorithms",
+        "tail_type": "Feature",
+        "evidence": "Closeness measures how few transfers separate each account from every other. It finds accounts that money reaches quickly.",
+        "source": "examples-centrality"
+      },
+      {
+        "head": "Betweenness",
+        "head_type": "Feature",
+        "relation": "PART_OF",
+        "tail": "Centrality algorithms",
+        "tail_type": "Feature",
+        "evidence": "Betweenness counts the shortest paths that run through each account. It finds the accounts that money flows through, such as clearing accounts.",
+        "source": "examples-centrality"
+      },
+      {
+        "head": "PageRank",
+        "head_type": "Feature",
+        "relation": "PART_OF",
+        "tail": "Centrality algorithms",
+        "tail_type": "Feature",
+        "evidence": "PageRank weights incoming transfers by the score of the sender. It finds accounts that collect money from well connected payers.",
+        "source": "examples-centrality"
+      },
+      {
+        "head": "EigenCentrality",
+        "head_type": "Feature",
+        "relation": "PART_OF",
+        "tail": "Centrality algorithms",
+        "tail_type": "Feature",
+        "evidence": "EigenCentrality rewards links to accounts that are themselves well connected.",
+        "source": "examples-centrality"
+      },
+      {
+        "head": "Transfer volumes",
+        "head_type": "Feature",
+        "relation": "PART_OF",
+        "tail": "Transaction network analysis",
+        "tail_type": "Feature",
+        "evidence": "Transfer volumes draws each link wider the more transfers it carries.",
+        "source": "examples-centrality"
+      },
+      {
+        "head": "3D view",
+        "head_type": "Mode",
+        "relation": "PART_OF",
+        "tail": "Transaction network analysis",
+        "tail_type": "Feature",
+        "evidence": "3D view lays the network out in depth. Drag to rotate, right drag to pan, scroll to zoom, and click an account to bring it to the centre.",
+        "source": "examples-centrality"
+      },
+      {
+        "head": "Count transfers",
+        "head_type": "Feature",
+        "relation": "PART_OF",
+        "tail": "Transaction network analysis",
+        "tail_type": "Feature",
+        "evidence": "Count transfers",
+        "source": "examples-centrality"
+      },
+      {
+        "head": "centrality",
+        "head_type": "Feature",
+        "relation": "PART_OF",
+        "tail": "Centrality algorithms",
+        "tail_type": "Feature",
+        "evidence": "About centrality",
+        "source": "examples-centrality"
+      },
+      {
+        "head": "Checkout platform",
+        "head_type": "Feature",
+        "relation": "PART_OF",
+        "tail": "Nexus node",
+        "tail_type": "Component",
+        "evidence": "Each card is a single Nexus node styled with labels: icon tile, status pill, metrics and a CPU bar.",
+        "source": "examples-servicemap"
+      },
+      {
+        "head": "Aggregate links",
+        "head_type": "Feature",
+        "relation": "PART_OF",
+        "tail": "Shipment lanes",
+        "tail_type": "Feature",
+        "evidence": "Aggregate links Merge parallel links Split by transport mode",
+        "source": "examples-shipmentlanes"
+      },
+      {
+        "head": "Shipment lanes",
+        "head_type": "Feature",
+        "relation": "PART_OF",
+        "tail": "examples-shipmentlanes",
+        "tail_type": "Feature",
+        "evidence": "Shipment lanes A week of shipments between nine sites in three regions.",
+        "source": "examples-shipmentlanes"
+      },
+      {
+        "head": "Combos",
+        "head_type": "Feature",
+        "relation": "PART_OF",
+        "tail": "Shipment lanes",
+        "tail_type": "Feature",
+        "evidence": "Combos Group by region",
+        "source": "examples-shipmentlanes"
+      },
+      {
+        "head": "Supplier network",
+        "head_type": "Feature",
+        "relation": "PART_OF",
+        "tail": "Graph Nexus",
+        "tail_type": "Library",
+        "evidence": "Nexa Devices and 43 suppliers across four tiers and eight countries.",
+        "source": "examples-suppliernetwork"
+      },
+      {
+        "head": "Organic",
+        "head_type": "Mode",
+        "relation": "PART_OF",
+        "tail": "Layout",
+        "tail_type": "Feature",
+        "evidence": "Organic Hierarchy Sequential Radial Lens Structural Tweak",
+        "source": "examples-suppliernetwork"
+      },
+      {
+        "head": "Hierarchy",
+        "head_type": "Mode",
+        "relation": "PART_OF",
+        "tail": "Layout",
+        "tail_type": "Feature",
+        "evidence": "Organic Hierarchy Sequential Radial Lens Structural Tweak",
+        "source": "examples-suppliernetwork"
+      },
+      {
+        "head": "Sequential",
+        "head_type": "Mode",
+        "relation": "PART_OF",
+        "tail": "Layout",
+        "tail_type": "Feature",
+        "evidence": "Organic Hierarchy Sequential Radial Lens Structural Tweak",
+        "source": "examples-suppliernetwork"
+      },
+      {
+        "head": "Radial",
+        "head_type": "Mode",
+        "relation": "PART_OF",
+        "tail": "Layout",
+        "tail_type": "Feature",
+        "evidence": "Organic Hierarchy Sequential Radial Lens Structural Tweak",
+        "source": "examples-suppliernetwork"
+      },
+      {
+        "head": "Lens",
+        "head_type": "Mode",
+        "relation": "PART_OF",
+        "tail": "Layout",
+        "tail_type": "Feature",
+        "evidence": "Organic Hierarchy Sequential Radial Lens Structural Tweak",
+        "source": "examples-suppliernetwork"
+      },
+      {
+        "head": "Structural Tweak",
+        "head_type": "Mode",
+        "relation": "PART_OF",
+        "tail": "Layout",
+        "tail_type": "Feature",
+        "evidence": "Organic Hierarchy Sequential Radial Lens Structural Tweak",
+        "source": "examples-suppliernetwork"
+      },
+      {
+        "head": "Size by betweenness",
+        "head_type": "Feature",
+        "relation": "PART_OF",
+        "tail": "Analyse",
+        "tail_type": "Feature",
+        "evidence": "Size by betweenness Group by country Merge parallel lanes 3D view",
+        "source": "examples-suppliernetwork"
+      },
+      {
+        "head": "Group by country",
+        "head_type": "Feature",
+        "relation": "PART_OF",
+        "tail": "Analyse",
+        "tail_type": "Feature",
+        "evidence": "Size by betweenness Group by country Merge parallel lanes 3D view",
+        "source": "examples-suppliernetwork"
+      },
+      {
+        "head": "Merge parallel lanes",
+        "head_type": "Feature",
+        "relation": "PART_OF",
+        "tail": "Analyse",
+        "tail_type": "Feature",
+        "evidence": "Size by betweenness Group by country Merge parallel lanes 3D view",
+        "source": "examples-suppliernetwork"
+      },
+      {
+        "head": "3D view",
+        "head_type": "Feature",
+        "relation": "PART_OF",
+        "tail": "Analyse",
+        "tail_type": "Feature",
+        "evidence": "Size by betweenness Group by country Merge parallel lanes 3D view",
+        "source": "examples-suppliernetwork"
+      },
+      {
+        "head": "Zoom",
+        "head_type": "Feature",
+        "relation": "REQUIRES",
+        "tail": "Timeline",
+        "tail_type": "Component",
+        "evidence": "Zoom the timeline to filter the chart.",
+        "source": "examples-teammessages"
+      },
+      {
+        "head": "Click",
+        "head_type": "Feature",
+        "relation": "REQUIRES",
+        "tail": "Person",
+        "tail_type": "Component",
+        "evidence": "Click a person in either view.",
+        "source": "examples-teammessages"
+      },
+      {
+        "head": "3D data centre",
+        "head_type": "Feature",
+        "relation": "PART_OF",
+        "tail": "examples",
+        "tail_type": "Feature",
+        "evidence": "3D data centre",
+        "source": "examples-view3d"
+      },
+      {
+        "head": "Organic",
+        "head_type": "Mode",
+        "relation": "ALTERNATIVE_TO",
+        "tail": "Hierarchy",
+        "tail_type": "Mode",
+        "evidence": "Organic Hierarchy Sequential Radial Lens Structural",
+        "source": "examples-view3d"
+      },
+      {
+        "head": "Organic",
+        "head_type": "Mode",
+        "relation": "ALTERNATIVE_TO",
+        "tail": "Sequential",
+        "tail_type": "Mode",
+        "evidence": "Organic Hierarchy Sequential Radial Lens Structural",
+        "source": "examples-view3d"
+      },
+      {
+        "head": "Organic",
+        "head_type": "Mode",
+        "relation": "ALTERNATIVE_TO",
+        "tail": "Radial",
+        "tail_type": "Mode",
+        "evidence": "Organic Hierarchy Sequential Radial Lens Structural",
+        "source": "examples-view3d"
+      },
+      {
+        "head": "Organic",
+        "head_type": "Mode",
+        "relation": "ALTERNATIVE_TO",
+        "tail": "Lens",
+        "tail_type": "Mode",
+        "evidence": "Organic Hierarchy Sequential Radial Lens Structural",
+        "source": "examples-view3d"
+      },
+      {
+        "head": "Organic",
+        "head_type": "Mode",
+        "relation": "ALTERNATIVE_TO",
+        "tail": "Structural",
+        "tail_type": "Mode",
+        "evidence": "Organic Hierarchy Sequential Radial Lens Structural",
+        "source": "examples-view3d"
+      },
+      {
+        "head": "Reset camera",
+        "head_type": "Component",
+        "relation": "PART_OF",
+        "tail": "Camera and look",
+        "tail_type": "Feature",
+        "evidence": "Reset camera",
+        "source": "examples-view3d"
+      },
+      {
+        "head": "Auto rotate",
+        "head_type": "Feature",
+        "relation": "PART_OF",
+        "tail": "Camera and look",
+        "tail_type": "Feature",
+        "evidence": "Auto rotate",
+        "source": "examples-view3d"
+      },
+      {
+        "head": "Supplier network",
+        "head_type": "Feature",
+        "relation": "PART_OF",
+        "tail": "Layouts and analytics",
+        "tail_type": "Feature",
+        "evidence": "Supplier network Nexa Devices and 43 suppliers across four tiers and eight countries. Try each layout, size suppliers by betweenness, group by country or switch to 3D.",
+        "source": "examples"
+      },
+      {
+        "head": "Transaction network analysis",
+        "head_type": "Feature",
+        "relation": "PART_OF",
+        "tail": "Graph analytics",
+        "tail_type": "Feature",
+        "evidence": "Transaction network analysis A quarter of bank transfers between people, employers, merchants and suppliers.",
+        "source": "examples"
+      },
+      {
+        "head": "3D view",
+        "head_type": "Feature",
+        "relation": "PART_OF",
+        "tail": "3D",
+        "tail_type": "Mode",
+        "evidence": "3D view A data centre of 57 devices from the internet edge down to the servers.",
+        "source": "examples"
+      },
+      {
+        "head": "Combos and aggregate links",
+        "head_type": "Feature",
+        "relation": "PART_OF",
+        "tail": "Combos",
+        "tail_type": "Feature",
+        "evidence": "Combos and aggregate links A week of shipments between nine sites in three regions.",
+        "source": "examples"
+      },
+      {
+        "head": "Aggregating links by icon",
+        "head_type": "Feature",
+        "relation": "PART_OF",
+        "tail": "Aggregate links",
+        "tail_type": "Feature",
+        "evidence": "Aggregating links by icon Merged links carry a counter and a truck, plane or train icon.",
+        "source": "examples"
+      },
+      {
+        "head": "Service map",
+        "head_type": "Feature",
+        "relation": "PART_OF",
+        "tail": "Node styling",
+        "tail_type": "Feature",
+        "evidence": "Service map A checkout platform where every card is one node styled with an icon tile, status pill, metrics and a CPU bar.",
+        "source": "examples"
+      },
+      {
+        "head": "Advanced node styles",
+        "head_type": "Feature",
+        "relation": "PART_OF",
+        "tail": "Node styling",
+        "tail_type": "Feature",
+        "evidence": "Advanced node styles Profile cards, racks, payment cards, sensor tiles, avatars and tags built from label objects.",
+        "source": "examples"
+      },
+      {
+        "head": "Bank transfers: timeline and chart",
+        "head_type": "Feature",
+        "relation": "PART_OF",
+        "tail": "Timeline and chart",
+        "tail_type": "Feature",
+        "evidence": "Bank transfers: timeline and chart A month of transfers at a small import company beside a chart of who paid whom.",
+        "source": "examples"
+      },
+      {
+        "head": "Linked timeline and chart",
+        "head_type": "Feature",
+        "relation": "PART_OF",
+        "tail": "Timeline and chart",
+        "tail_type": "Feature",
+        "evidence": "Linked timeline and chart Launch week messages between colleagues.",
+        "source": "examples"
+      },
+      {
+        "head": "Payments investigation",
+        "head_type": "Feature",
+        "relation": "PART_OF",
+        "tail": "Timeline and chart",
+        "tail_type": "Feature",
+        "evidence": "Payments investigation A case of structured deposits.",
+        "source": "examples"
+      },
+      {
+        "head": "Project timeline",
+        "head_type": "Feature",
+        "relation": "PART_OF",
+        "tail": "Timeline",
+        "tail_type": "Feature",
+        "evidence": "Project timeline A website relaunch: tasks as bars, handoffs as arrows between people, and markers for key dates.",
+        "source": "examples"
+      },
+      {
+        "head": "Incident timeline",
+        "head_type": "Feature",
+        "relation": "PART_OF",
+        "tail": "Timeline",
+        "tail_type": "Feature",
+        "evidence": "Incident timeline A production week of deploys, incidents and pages between services, with the error rate below.",
+        "source": "examples"
+      },
+      {
+        "head": "Alpha features",
+        "head_type": "Feature",
+        "relation": "DEFAULT_IS",
+        "tail": "developmental stage",
+        "tail_type": "Mode",
+        "evidence": "This is a developmental stage, so we reserve the right to introduce breaking changes to the API.",
+        "source": "graph-nexus-about-alpha-beta-features"
+      },
+      {
+        "head": "Alpha features",
+        "head_type": "Feature",
+        "relation": "DEFAULT_IS",
+        "tail": "not production ready",
+        "tail_type": "Value",
+        "evidence": "We do not support Alpha features in a production environment.",
+        "source": "graph-nexus-about-alpha-beta-features"
+      },
+      {
+        "head": "Beta features",
+        "head_type": "Feature",
+        "relation": "DEFAULT_IS",
+        "tail": "developmental stage",
+        "tail_type": "Mode",
+        "evidence": "This is still a developmental stage, so we reserve the right to introduce breaking changes to the API.",
+        "source": "graph-nexus-about-alpha-beta-features"
+      },
+      {
+        "head": "Beta features",
+        "head_type": "Feature",
+        "relation": "DEFAULT_IS",
+        "tail": "safe to deploy to production",
+        "tail_type": "Value",
+        "evidence": "It’s safe to deploy Beta features to production, but remember that breaking changes will affect your production upgrades.",
+        "source": "graph-nexus-about-alpha-beta-features"
+      },
+      {
+        "head": "Beta features",
+        "head_type": "Feature",
+        "relation": "PART_OF",
+        "tail": "Alpha features",
+        "tail_type": "Feature",
+        "evidence": "Some Alpha features become Beta features once they’ve been developed further based on user feedback.",
+        "source": "graph-nexus-about-alpha-beta-features"
+      },
+      {
+        "head": "Alpha features",
+        "head_type": "Feature",
+        "relation": "REQUIRES",
+        "tail": "Release Notes",
+        "tail_type": "Feature",
+        "evidence": "If there are known limitations or usage restrictions, we’ll highlight them in the Release Notes.",
+        "source": "graph-nexus-about-alpha-beta-features"
+      },
+      {
+        "head": "Beta features",
+        "head_type": "Feature",
+        "relation": "REQUIRES",
+        "tail": "Release Notes",
+        "tail_type": "Feature",
+        "evidence": "This is still a developmental stage, so we reserve the right to introduce breaking changes to the API.",
+        "source": "graph-nexus-about-alpha-beta-features"
+      },
+      {
+        "head": "Alpha features",
+        "head_type": "Feature",
+        "relation": "REQUIRES",
+        "tail": "Breaking Changes",
+        "tail_type": "Feature",
+        "evidence": "These will be documented fully in Breaking Changes.",
+        "source": "graph-nexus-about-alpha-beta-features"
+      },
+      {
+        "head": "Beta features",
+        "head_type": "Feature",
+        "relation": "REQUIRES",
+        "tail": "Breaking Changes",
+        "tail_type": "Feature",
+        "evidence": "These will be documented fully in Breaking Changes.",
+        "source": "graph-nexus-about-alpha-beta-features"
+      },
+      {
+        "head": "Alpha features",
+        "head_type": "Feature",
+        "relation": "REQUIRES",
+        "tail": "Nexus team feedback",
+        "tail_type": "Feature",
+        "evidence": "We rely on your feedback to help us improve Alpha and Beta features before they become established components of the toolkit.",
+        "source": "graph-nexus-about-alpha-beta-features"
+      },
+      {
+        "head": "Beta features",
+        "head_type": "Feature",
+        "relation": "REQUIRES",
+        "tail": "Nexus team feedback",
+        "tail_type": "Feature",
+        "evidence": "We rely on your feedback to help us improve Alpha and Beta features before they become established components of the toolkit.",
+        "source": "graph-nexus-about-alpha-beta-features"
+      },
+      {
+        "head": "Alpha features",
+        "head_type": "Feature",
+        "relation": "REQUIRES",
+        "tail": "development environment",
+        "tail_type": "Mode",
+        "evidence": "or Alpha features in a development environment.",
+        "source": "graph-nexus-about-alpha-beta-features"
+      },
+      {
+        "head": "APIs",
+        "head_type": "Feature",
+        "relation": "REPLACED_BY",
+        "tail": "something better",
+        "tail_type": "Feature",
+        "evidence": "it's been replaced by something better",
+        "source": "graph-nexus-about-deprecation-process"
+      },
+      {
+        "head": "APIs",
+        "head_type": "Feature",
+        "relation": "REPLACED_BY",
+        "tail": "experimental feature that we've stopped developing",
+        "tail_type": "Feature",
+        "evidence": "it was an experimental feature that we've stopped developing",
+        "source": "graph-nexus-about-deprecation-process"
+      },
+      {
+        "head": "Platforms",
+        "head_type": "Feature",
+        "relation": "REPLACED_BY",
+        "tail": "no longer a use case",
+        "tail_type": "Feature",
+        "evidence": "we may also deprecate support for platforms, databases or frameworks for similar reasons.",
+        "source": "graph-nexus-about-deprecation-process"
+      },
+      {
+        "head": "Databases",
+        "head_type": "Feature",
+        "relation": "REPLACED_BY",
+        "tail": "no longer a use case",
+        "tail_type": "Feature",
+        "evidence": "we may also deprecate support for platforms, databases or frameworks for similar reasons.",
+        "source": "graph-nexus-about-deprecation-process"
+      },
+      {
+        "head": "Frameworks",
+        "head_type": "Feature",
+        "relation": "REPLACED_BY",
+        "tail": "no longer a use case",
+        "tail_type": "Feature",
+        "evidence": "we may also deprecate support for platforms, databases or frameworks for similar reasons.",
+        "source": "graph-nexus-about-deprecation-process"
+      },
+      {
+        "head": "Deprecated items",
+        "head_type": "Feature",
+        "relation": "REQUIRES",
+        "tail": "alternative options",
+        "tail_type": "Feature",
+        "evidence": "Where relevant, the list will recommend alternative options to help you.",
+        "source": "graph-nexus-about-deprecation-process"
+      },
+      {
+        "head": "Deprecated items",
+        "head_type": "Feature",
+        "relation": "PART_OF",
+        "tail": "list of deprecations",
+        "tail_type": "Feature",
+        "evidence": "We'll add details of what's being deprecated to the current list of deprecations.",
+        "source": "graph-nexus-about-deprecation-process"
+      },
+      {
+        "head": "Unsupported items",
+        "head_type": "Feature",
+        "relation": "PART_OF",
+        "tail": "release notes",
+        "tail_type": "Feature",
+        "evidence": "In the release notes for each major version, we'll announce which deprecated items are now unsupported",
+        "source": "graph-nexus-about-deprecation-process"
+      },
+      {
+        "head": "Deprecation announcement",
+        "head_type": "Feature",
+        "relation": "REQUIRES",
+        "tail": "six months notice",
+        "tail_type": "Value",
+        "evidence": "we'll always give you at least six months notice before a deprecated item becomes unsupported.",
+        "source": "graph-nexus-about-deprecation-process"
+      },
+      {
+        "head": "Platforms",
+        "head_type": "Feature",
+        "relation": "REQUIRES",
+        "tail": "email confirmation",
+        "tail_type": "Event",
+        "evidence": "If we plan to end support for a certain platform, we'll confirm this by email at least six months in advance.",
+        "source": "graph-nexus-about-deprecation-process"
+      },
+      {
+        "head": "Canvas",
+        "head_type": "Mode",
+        "relation": "ALTERNATIVE_TO",
+        "tail": "WebGL",
+        "tail_type": "Mode",
+        "evidence": "There are three rendering modes in Nexus; Canvas, WebGL and automatic.",
+        "source": "graph-nexus-about-performance"
+      },
+      {
+        "head": "auto",
+        "head_type": "Value",
+        "relation": "DEFAULT_IS",
+        "tail": "Rendering Mode",
+        "tail_type": "Feature",
+        "evidence": "We recommend leaving Nexus in its default 'auto' mode so that it chooses the best available renderer for the browser.",
+        "source": "graph-nexus-about-performance"
+      },
+      {
+        "head": "Combos",
+        "head_type": "Feature",
+        "relation": "PART_OF",
+        "tail": "Reducing the amount of Data",
+        "tail_type": "Feature",
+        "evidence": "Another way to reduce the amount of visible data is to use Combos to group nodes together.",
+        "source": "graph-nexus-about-performance"
+      },
+      {
+        "head": "Combos",
+        "head_type": "Feature",
+        "relation": "PART_OF",
+        "tail": "Performance",
+        "tail_type": "Feature",
+        "evidence": "Combos are a powerful feature that hide data initially, while allowing users to drill down to the detail on demand.",
+        "source": "graph-nexus-about-performance"
+      },
+      {
+        "head": "Filtering",
+        "head_type": "Feature",
+        "relation": "PART_OF",
+        "tail": "Reducing the amount of Data",
+        "tail_type": "Feature",
+        "evidence": "Filtering is a great way to reduce the amount of data that you need to process, and can be done within Nexus as well as in your back-end environment.",
+        "source": "graph-nexus-about-performance"
+      },
+      {
+        "head": "chart.setProperties",
+        "head_type": "Method",
+        "relation": "CONFIGURED_BY",
+        "tail": "Data manipulation",
+        "tail_type": "Feature",
+        "evidence": "It's a good idea to pass information to Nexus for many items using a single call, rather than calling Nexus functions repeatedly for many different items.",
+        "source": "graph-nexus-about-performance"
+      },
+      {
+        "head": "GraphNexus.create",
+        "head_type": "Method",
+        "relation": "REQUIRES",
+        "tail": "Asynchronicity",
+        "tail_type": "Feature",
+        "evidence": "let chart = await GraphNexus.create({ container: 'div1' });",
+        "source": "graph-nexus-about-performance"
+      },
+      {
+        "head": "Asynchronicity",
+        "head_type": "Feature",
+        "relation": "PART_OF",
+        "tail": "Performance",
+        "tail_type": "Feature",
+        "evidence": "Some Nexus functions start an operation running, but return before it is complete.",
+        "source": "graph-nexus-about-performance"
+      },
+      {
+        "head": "Rendering Mode",
+        "head_type": "Feature",
+        "relation": "PART_OF",
+        "tail": "Performance",
+        "tail_type": "Feature",
+        "evidence": "There are three rendering modes in Nexus; Canvas, WebGL and automatic.",
+        "source": "graph-nexus-about-performance"
+      },
+      {
+        "head": "WebGL",
+        "head_type": "Mode",
+        "relation": "ALTERNATIVE_TO",
+        "tail": "Canvas",
+        "tail_type": "Mode",
+        "evidence": "There are three rendering modes in Nexus; Canvas, WebGL and automatic.",
+        "source": "graph-nexus-about-performance"
+      },
+      {
+        "head": "auto",
+        "head_type": "Value",
+        "relation": "DEFAULT_IS",
+        "tail": "Rendering Mode",
+        "tail_type": "Feature",
+        "evidence": "We recommend leaving Nexus in its default 'auto' mode so that it chooses the best available renderer for the browser.",
+        "source": "graph-nexus-about-performance"
+      },
+      {
+        "head": "Reducing the amount of Data",
+        "head_type": "Feature",
+        "relation": "PART_OF",
+        "tail": "Performance",
+        "tail_type": "Feature",
+        "evidence": "There are a number of ways that you can improve the performance of your Nexus application.",
+        "source": "graph-nexus-about-performance"
+      }
+    ]
+  },
+  "historical_index_costs": {
+    "wiki": {
+      "pages": 110,
+      "topics": 22,
+      "duplicates": 16,
+      "conflict_lines": 0,
+      "calls": 122,
+      "input_tokens": 199068,
+      "output_tokens": 46341,
+      "llm_seconds": 323.3,
+      "cost_usd": 0.3737
+    }
+  }
+}

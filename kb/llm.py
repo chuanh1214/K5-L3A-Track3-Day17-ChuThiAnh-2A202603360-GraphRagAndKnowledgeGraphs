@@ -26,6 +26,10 @@ from typing import Callable, Iterator
 
 from . import config
 
+
+class FatalLLMError(RuntimeError):
+    """Authentication, billing or access errors that must stop an experiment."""
+
 _CACHE_FILE = config.CACHE_DIR / "llm_cache.jsonl"
 _lock = threading.Lock()
 _cache: dict[str, dict] | None = None
@@ -171,11 +175,17 @@ def _bedrock(model: str, system: str, prompt: str, max_tokens: int) -> tuple[str
 def _openai(model: str, system: str, prompt: str, max_tokens: int) -> tuple[str, int, int]:
     from openai import OpenAI
 
-    client = OpenAI(base_url=os.getenv("OPENAI_BASE_URL") or None)
+    client = OpenAI(base_url=os.getenv("OPENAI_BASE_URL") or None,
+                    timeout=120, max_retries=0)
+    options = {}
+    if os.getenv("OPENAI_REASONING_EFFORT"):
+        options["reasoning_effort"] = os.environ["OPENAI_REASONING_EFFORT"]
+    token_budget = max(max_tokens, int(os.getenv("OPENAI_MIN_MAX_TOKENS", "0")))
     resp = client.chat.completions.create(
         # Newer OpenAI models take max_completion_tokens and reject a custom temperature.
-        model=model, max_completion_tokens=max_tokens,
-        messages=[{"role": "system", "content": system}, {"role": "user", "content": prompt}])
+        model=model, max_completion_tokens=token_budget,
+        messages=[{"role": "system", "content": system}, {"role": "user", "content": prompt}],
+        **options)
     u = resp.usage
     return resp.choices[0].message.content or "", u.prompt_tokens, u.completion_tokens
 
@@ -231,11 +241,14 @@ def chat(prompt: str, system: str = "You are a helpful assistant.", tier: str = 
     """Single-turn completion. `tier` is 'strong' or 'fast' (see .env)."""
     provider = os.getenv("LLM_PROVIDER", config.LLM_PROVIDER).lower()
     model = config.MODEL_STRONG if tier == "strong" else config.MODEL_FAST
-    key = _cache_key(f"{provider}:{model}", system, prompt, max_tokens)
+    model_key = f"{provider}:{model}"
+    if provider == "openai" and (os.getenv("OPENAI_REASONING_EFFORT") or os.getenv("OPENAI_MIN_MAX_TOKENS")):
+        model_key += f":reasoning={os.getenv('OPENAI_REASONING_EFFORT', '')}:floor={os.getenv('OPENAI_MIN_MAX_TOKENS', '')}"
+    key = _cache_key(model_key, system, prompt, max_tokens)
     cache = _load_cache()
     use_cache = use_cache and os.getenv("LLM_NO_CACHE", "") != "1"
     u = usage()
-    if use_cache and provider != "stub" and key in cache:
+    if use_cache and provider != "stub" and key in cache and cache[key]["text"].strip():
         row = cache[key]
         u.calls += 1
         u.cached_calls += 1
@@ -253,6 +266,8 @@ def chat(prompt: str, system: str = "You are a helpful assistant.", tier: str = 
             text, tin, tout = fn(model, system, prompt, max_tokens)
             break
         except Exception as exc:  # retry transient errors with backoff
+            if getattr(exc, "status_code", None) in {401, 402, 403}:
+                raise FatalLLMError(f"LLM API returned HTTP {exc.status_code}; check account access/credits.") from exc
             if attempt == 3 or provider == "stub":
                 raise
             wait = 2 ** attempt * 3
@@ -265,6 +280,8 @@ def chat(prompt: str, system: str = "You are a helpful assistant.", tier: str = 
     u.output_tokens += tout
     u.by_tier[tier][0] += tin
     u.by_tier[tier][1] += tout
+    if provider != "stub" and not text.strip():
+        raise RuntimeError("LLM returned empty content; check completion/reasoning token budget. Response not cached.")
     if provider != "stub":
         row = {"key": key, "text": text, "in": tin, "out": tout, "sec": round(sec, 2)}
         with _lock:
